@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2022 개정 교육과정 총론 — 초등학교 교사용 인터랙티브 가이드</title>
+<style>
+  @font-face {
+    font-family: '부산단디고딕B';
+    src: url('./assets/부산단디고딕B.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    /* DESIGN.md Brand & Step Progression */
+    --color-navy-primary: #22396D;
+    --color-navy-royal:   #274380;
+    --color-navy-deep:    #0D1B4C;
+    --color-blue-mid:     #445782;
+    --color-blue-light:   #89AFDD;
+    --color-blue-tint:    #B1C3DD;
+
+    /* DESIGN.md Neutrals */
+    --color-bg-white:       #FFFFFF;
+    --color-surface-gray:   #F4F6F9;
+    --color-border-gray:    #D1D8E1;
+    --color-text-primary:   #2B2E34;
+    --color-text-secondary: #6B7280;
+    --color-accent-red:     #B91C1C;
+
+    --font-sans: '부산단디고딕B', 'BusanDandiGothicB', 'Malgun Gothic', '맑은 고딕', sans-serif;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-sm: 0 2px 8px rgba(13, 27, 76, 0.06);
+    --shadow-md: 0 8px 24px rgba(13, 27, 76, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background: var(--color-bg-white);
+    color: var(--color-text-primary);
+    line-height: 1.55;
+  }
+
+  /* Sticky Corporate Navy Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-navy-primary);
+    border-bottom: 3px solid var(--color-blue-light);
+    color: var(--color-bg-white);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--color-bg-white);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .brand-badge {
+    background: var(--color-blue-light);
+    color: var(--color-navy-deep);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    font-weight: 800;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--color-bg-white);
+  }
+
+  /* DESIGN.md Signature Curved Split Hero */
+  .hero {
+    position: relative;
+    background: var(--color-navy-primary);
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border-gray);
+  }
+  .hero-bg-right {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 66%;
+    height: calc(100% + 240px);
+    background: var(--color-bg-white);
+    border-top-left-radius: 50% 60%;
+    border-bottom-left-radius: 50% 60%;
+    box-shadow: -18px 0 0 0 var(--color-navy-royal), -32px 0 0 0 var(--color-bg-white), -48px 0 0 0 var(--color-navy-deep), -56px 0 0 0 var(--color-blue-tint);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 58px 24px 62px 24px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.15fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .hero-left {
+    color: var(--color-bg-white);
+  }
+  .hero-left .kicker {
+    display: inline-block;
+    background: rgba(137, 175, 221, 0.2);
+    border: 1px solid var(--color-blue-light);
+    color: #E2E8F0;
+    font-size: 12.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero-left h2 {
+    margin: 0 0 12px 0;
+    font-size: 22px;
+    color: var(--color-bg-white);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .h-stat {
+    background: rgba(13, 27, 76, 0.55);
+    border: 1px solid rgba(177, 195, 221, 0.25);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+  .h-stat .val {
+    font-size: 22px;
+    color: var(--color-blue-light);
+    font-weight: 800;
+  }
+  .h-stat .lbl {
+    font-size: 12px;
+    color: #CBD5E1;
+  }
+
+  .hero-right {
+    text-align: right;
+    padding-left: 24px;
+  }
+  .hero-right .eyebrow {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .hero-right h1 {
+    margin: 0 0 10px 0;
+    font-size: 40px;
+    line-height: 1.18;
+    color: var(--color-text-primary);
+    letter-spacing: -0.8px;
+  }
+  .hero-right .sub {
+    margin: 0 0 22px 0;
+    font-size: 18px;
+    color: var(--color-navy-primary);
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+  }
+  .btn-primary:hover { background: var(--color-navy-deep); }
+  .btn-outline {
+    background: var(--color-bg-white);
+    color: var(--color-navy-primary);
+    border-color: var(--color-navy-primary);
+  }
+  .btn-outline:hover { background: var(--color-surface-gray); }
+  .btn-soft {
+    background: var(--color-surface-gray);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-gray);
+  }
+  .btn-soft:hover { border-color: var(--color-navy-primary); }
+
+  /* Sections */
+  section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 52px 24px;
+  }
+  .section-alt {
+    background: var(--color-surface-gray);
+    border-top: 1px solid var(--color-border-gray);
+    border-bottom: 1px solid var(--color-border-gray);
+    max-width: none;
+  }
+  .section-alt > .inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--color-navy-primary);
+    padding-bottom: 12px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+  .sec-head .sec-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-num {
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--color-text-primary);
+  }
+  .sec-head .sec-sub {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  /* Video Section */
+  .video-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .video-frame {
+    background: var(--color-navy-deep);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--color-navy-primary);
+  }
+  .video-frame video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .video-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .speed-group {
+    display: flex;
+    gap: 6px;
+  }
+  .speed-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #E2E8F0;
+    border: none;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .speed-btn.active {
+    background: var(--color-blue-light);
+    color: var(--color-navy-deep);
+    font-weight: 800;
+  }
+
+  .chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chapter-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: var(--color-bg-white);
+    border: 1.5px solid var(--color-border-gray);
+    border-left: 5px solid var(--color-blue-light);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .chapter-btn:nth-child(2) { border-left-color: var(--color-blue-mid); }
+  .chapter-btn:nth-child(3) { border-left-color: var(--color-navy-royal); }
+  .chapter-btn:nth-child(4) { border-left-color: var(--color-navy-primary); }
+  .chapter-btn:nth-child(5) { border-left-color: var(--color-navy-deep); }
+  .chapter-btn:nth-child(6) { border-left-color: var(--color-blue-light); }
+  .chapter-btn:hover {
+    background: var(--color-surface-gray);
+    border-color: var(--color-navy-primary);
+  }
+  .chapter-btn.active {
+    background: #EBF2FB;
+    border-color: var(--color-navy-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .ch-time {
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+    font-size: 11.5px;
+    padding: 3px 7px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+  .ch-title {
+    font-size: 14px;
+    color: var(--color-text-primary);
+    font-weight: 700;
+  }
+  .ch-desc {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  /* 4-Step Vision & Goals Hex Cards */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .goal-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border-gray);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .goal-top {
+    padding: 14px 16px;
+    color: var(--color-bg-white);
+  }
+  .step-1 { background: var(--color-blue-light); }
+  .step-2 { background: var(--color-blue-mid); }
+  .step-3 { background: var(--color-navy-primary); }
+  .step-4 { background: var(--color-navy-deep); }
+  .goal-top .g-code { font-size: 11.5px; opacity: 0.9; }
+  .goal-top .g-name { font-size: 17px; margin-top: 2px; }
+  .goal-body {
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  /* Filterable 7 Major Changes */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .filter-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-border-gray);
+    background: var(--color-bg-white);
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-pill.active, .filter-pill:hover {
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+    border-color: var(--color-navy-primary);
+  }
+  .changes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .change-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border-gray);
+    border-top: 4px solid var(--color-navy-primary);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s;
+  }
+  .change-card:hover { transform: translateY(-2px); }
+  .change-card[data-cat="신설"] { border-top-color: var(--color-blue-light); }
+  .change-card[data-cat="확대·강화"] { border-top-color: var(--color-blue-mid); }
+  .change-card[data-cat="개편"] { border-top-color: var(--color-navy-deep); }
+  .change-card.hidden { display: none; }
+  .change-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cat-tag {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    color: var(--color-bg-white);
+  }
+  .cat-new { background: var(--color-blue-light); color: var(--color-navy-deep); }
+  .cat-up { background: var(--color-blue-mid); }
+  .cat-mod { background: var(--color-navy-deep); }
+  .change-card h3 {
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--color-text-primary);
+  }
+  .change-card p {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--color-text-secondary);
+  }
+
+  /* Interactive Hours Comparison & Simulator */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border-gray);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .grade-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .grade-tab {
+    flex: 1;
+    padding: 9px 12px;
+    border: 1.5px solid var(--color-border-gray);
+    background: var(--color-surface-gray);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .grade-tab.active {
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+    border-color: var(--color-navy-primary);
+  }
+  .bar-row {
+    margin-bottom: 14px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 16px;
+    background: var(--color-surface-gray);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--color-border-gray);
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--color-navy-primary);
+    transition: width 0.35s ease;
+  }
+  .bar-fill.light { background: var(--color-blue-light); }
+  .bar-fill.red { background: var(--color-accent-red); }
+  .diff-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-navy-royal);
+  }
+  .diff-badge.neg { color: var(--color-accent-red); }
+
+  .slider-box {
+    background: var(--color-surface-gray);
+    border: 1px solid var(--color-border-gray);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .slider-box input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-navy-primary);
+    margin: 10px 0;
+  }
+  .sim-kpi-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .sim-kpi {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border-gray);
+    border-top: 3px solid var(--color-navy-primary);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .sim-kpi .n { font-size: 20px; color: var(--color-navy-primary); }
+  .sim-kpi .l { font-size: 12px; color: var(--color-text-secondary); }
+  .guard-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #FEF2F2;
+    border-left: 4px solid var(--color-accent-red);
+    font-size: 12.5px;
+    color: var(--color-accent-red);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Classroom Tabs & Persistent Checklist */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    background: var(--color-bg-white);
+    border: 1.5px solid var(--color-border-gray);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+    border-color: var(--color-navy-primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border-gray);
+    cursor: pointer;
+    font-size: 13.8px;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input {
+    margin-top: 4px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-navy-primary);
+    cursor: pointer;
+  }
+  .check-item.done span {
+    text-decoration: line-through;
+    color: var(--color-text-secondary);
+  }
+
+  /* PDF Viewer Section */
+  .pdf-card {
+    background: var(--color-bg-white);
+    border: 1.5px solid var(--color-border-gray);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .pdf-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--color-navy-primary);
+    color: var(--color-bg-white);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pdf-frame {
+    width: 100%;
+    height: 780px;
+    border: none;
+    display: block;
+    background: var(--color-surface-gray);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--color-navy-deep);
+    color: #CBD5E1;
+    padding: 28px 24px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .hero-bg-right { display: none; }
+    .hero-inner, .video-layout, .sim-grid, .changes-grid, .goals-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-right { text-align: left; padding-left: 0; }
+    .hero-right h1, .hero-right .sub, .hero-right .eyebrow { color: var(--color-bg-white); }
+    .hero-actions { justify-content: flex-start; }
+    .pdf-frame { height: 520px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Corporate Navy Topbar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">2022 개정</span>
+      <span>초등학교 교육과정 총론 가이드</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#video">모션그래픽 영상</a>
+      <a href="#changes">7대 핵심 변화</a>
+      <a href="#hours">시수 시뮬레이터</a>
+      <a href="#classroom">수업·평가·체크리스트</a>
+      <a href="#pdf">1장 핵심 요약 PDF</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero (DESIGN.md Asymmetric Curved Split) -->
+<div class="hero" id="top">
+  <div class="hero-bg-right"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="kicker">교육부 고시 제2022-33호 기반</span>
+      <h2>초등학교 현장을 위한<br>한눈에 보는 총론 핵심 요약</h2>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <div class="val">최대 64h</div>
+          <div class="lbl">학교자율시간 (5~6학년 연)</div>
+        </div>
+        <div class="h-stat">
+          <div class="val">±20%</div>
+          <div class="lbl">교과 ↔ 창체 시수 이동</div>
+        </div>
+        <div class="h-stat">
+          <div class="val">+98h</div>
+          <div class="lbl">1~2학년 교과 시수 확대</div>
+        </div>
+        <div class="h-stat">
+          <div class="val">34h+</div>
+          <div class="lbl">초등학교 정보교육 강화</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="eyebrow">2022 REVISED NATIONAL CURRICULUM</div>
+      <h1>초등학교 교육과정 총론<br>인터랙티브 핵심 가이드</h1>
+      <p class="sub">모션그래픽 요약 영상 · 1장 핵심 요약 PDF · 시수 시뮬레이터</p>
+      <div class="hero-actions">
+        <a href="#video" class="btn btn-primary">▶ 모션그래픽 영상 보기</a>
+        <a href="#pdf" class="btn btn-outline">📄 1장 핵심 요약 PDF</a>
+        <a href="#hours" class="btn btn-soft">⚙ 시수 시뮬레이터</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 1: Interactive Motion Graphics Video -->
+<section id="video">
+  <div class="sec-head">
+    <div class="sec-title-wrap">
+      <span class="sec-num">01</span>
+      <h2>핵심 요약 모션그래픽 영상</h2>
+    </div>
+    <span class="sec-sub">38.5초 HD 요약 영상 · 챕터 클릭 시 해당 구간으로 즉시 이동</span>
+  </div>
+  <div class="video-layout">
+    <div class="video-frame">
+      <video id="mainVideo" controls preload="metadata">
+        <source src="./assets/2022_개정_교육과정_초등학교_모션그래픽_요약.mp4" type="video/mp4">
+        브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+      </video>
+      <div class="video-toolbar">
+        <span id="nowPlaying">재생 준비 완료 (00:00 / 00:38)</span>
+        <div class="speed-group">
+          <button class="speed-btn active" onclick="setSpeed(1.0, this)">1.0x</button>
+          <button class="speed-btn" onclick="setSpeed(1.25, this)">1.25x</button>
+          <button class="speed-btn" onclick="setSpeed(1.5, this)">1.5x</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters" id="chapterList">
+      <button class="chapter-btn active" data-start="0" data-end="5.5" onclick="jumpVideo(0)">
+        <span class="ch-time">00:00</span>
+        <div>
+          <div class="ch-title">1. 오프닝 표지</div>
+          <div class="ch-desc">2022 개정 초등학교 교육과정 총론 소개</div>
+        </div>
+      </button>
+      <button class="chapter-btn" data-start="5.5" data-end="12" onclick="jumpVideo(5.5)">
+        <span class="ch-time">00:05</span>
+        <div>
+          <div class="ch-title">2. 비전 &amp; 초등학교 교육 목표</div>
+          <div class="ch-desc">포용성·창의성·주도성 및 4대 목표</div>
+        </div>
+      </button>
+      <button class="chapter-btn" data-start="12" data-end="19" onclick="jumpVideo(12)">
+        <span class="ch-time">00:12</span>
+        <div>
+          <div class="ch-title">3. 학교 자율성 확대</div>
+          <div class="ch-desc">학교자율시간(58h/64h) &amp; 교과↔창체 20% 이동</div>
+        </div>
+      </button>
+      <button class="chapter-btn" data-start="19" data-end="26.5" onclick="jumpVideo(19)">
+        <span class="ch-time">00:19</span>
+        <div>
+          <div class="ch-title">4. 1~2학년 핵심 변화</div>
+          <div class="ch-desc">한글(+34h) · 안전(+64h) · 신체활동 강화</div>
+        </div>
+      </button>
+      <button class="chapter-btn" data-start="26.5" data-end="33" onclick="jumpVideo(26.5)">
+        <span class="ch-time">00:26</span>
+        <div>
+          <div class="ch-title">5. 진로연계 · 정보교육 · 수업/평가</div>
+          <div class="ch-desc">정보 34h+ · 깊이 있는 학습 · 과정 중심 평가</div>
+        </div>
+      </button>
+      <button class="chapter-btn" data-start="33" data-end="38.5" onclick="jumpVideo(33)">
+        <span class="ch-time">00:33</span>
+        <div>
+          <div class="ch-title">6. 맞춤형 지원 &amp; 실행 포인트</div>
+          <div class="ch-desc">기초학습 · 특수/다문화 · 단위학교 체크리스트</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Vision & 4 Goals + 7 Major Changes -->
+<div class="section-alt" id="changes">
+  <div class="inner" style="padding-top:52px; padding-bottom:52px;">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">02</span>
+        <h2>초등학교 교육 목표 &amp; 7대 주요 개정 사항</h2>
+      </div>
+      <span class="sec-sub">카테고리 필터로 2015 → 2022 핵심 변화를 빠르게 탐색하세요</span>
+    </div>
+
+    <!-- 4 Goals -->
+    <div class="goals-grid" style="margin-bottom:28px;">
+      <div class="goal-card">
+        <div class="goal-top step-1">
+          <div class="g-code">GOAL 01</div>
+          <div class="g-name">건강과 꿈</div>
+        </div>
+        <div class="goal-body">자신의 소중함을 알고 건강한 생활 습관을 기르며, 풍부한 학습 경험을 통해 꿈을 키운다.</div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top step-2">
+          <div class="g-code">GOAL 02</div>
+          <div class="g-name">문제 해결 · 상상력</div>
+        </div>
+        <div class="goal-body">학습과 생활에서 문제를 발견하고 해결하는 기초 능력과 새롭게 경험하는 상상력을 키운다.</div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top step-3">
+          <div class="g-code">GOAL 03</div>
+          <div class="g-name">문화 · 심성</div>
+        </div>
+        <div class="goal-body">다양한 문화 활동을 즐기며 자연과 생활 속에서 아름다움과 행복을 느낄 수 있는 심성을 기른다.</div>
+      </div>
+      <div class="goal-card">
+        <div class="goal-top step-4">
+          <div class="g-code">GOAL 04</div>
+          <div class="g-name">규칙 · 배려</div>
+        </div>
+        <div class="goal-body">일상생활과 학습에 필요한 규칙과 질서를 지키고 서로 돕고 배려하는 태도를 기른다.</div>
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="filter-bar">
+      <button class="filter-pill active" onclick="filterChanges('all', this)">전체 (7)</button>
+      <button class="filter-pill" onclick="filterChanges('신설', this)">신설 (2)</button>
+      <button class="filter-pill" onclick="filterChanges('확대·강화', this)">확대·강화 (3)</button>
+      <button class="filter-pill" onclick="filterChanges('개편', this)">개편 (2)</button>
+    </div>
+
+    <div class="changes-grid" id="changesGrid">
+      <div class="change-card" data-cat="신설">
+        <div class="change-head"><span class="cat-tag cat-new">신설</span><h3>① 학교자율시간 도입 (3~6학년)</h3></div>
+        <p>연간 34주 기준 학기별 1주 확보(<strong>3~4학년 최대 연 58h, 5~6학년 최대 연 64h</strong>). 국가 교육과정 외 새로운 <strong>‘과목’ 및 ‘활동’</strong> 개설 가능(시·도 교육감 지침·절차 준수).</p>
+      </div>
+      <div class="change-card" data-cat="확대·강화">
+        <div class="change-head"><span class="cat-tag cat-up">확대·강화</span><h3>② 교과 ↔ 창체 20% 시수 증감 허용</h3></div>
+        <p>교과(군) 내뿐 아니라 <strong>교과↔창체 영역 간 20% 범위 내 시수 이동</strong> 허용(1~2학년 약 47h, 3~6학년 약 40h). 단, <strong>체육·예술(음악/미술) 감축 불가</strong>.</p>
+      </div>
+      <div class="change-card" data-cat="신설">
+        <div class="change-head"><span class="cat-tag cat-new">신설</span><h3>③ 진로연계교육 도입</h3></div>
+        <p>입학 초기 및 상급 학교(학년) 진학 전 학기 활용. <strong>1학년</strong> 입학 초기 적응·한글 해득 연계, <strong>고학년</strong> 중학교 생활·학습 준비 및 진로 탐색 자율 운영.</p>
+      </div>
+      <div class="change-card" data-cat="확대·강화">
+        <div class="change-head"><span class="cat-tag cat-up">확대·강화</span><h3>④ 정보교육 34시간 이상 강화</h3></div>
+        <p>디지털 소양·컴퓨팅 사고력 함양을 위해 실과 정보영역(17h) + 학교자율시간 등을 활용하여 <strong>34시간 이상</strong> 편성·운영(총 수업 시수 유지).</p>
+      </div>
+      <div class="change-card" data-cat="개편">
+        <div class="change-head"><span class="cat-tag cat-mod">개편</span><h3>⑤ 1~2학년 안전교육 통합교과 연계</h3></div>
+        <p>창체 ‘안전한 생활’(64h) 삭제 → 통합교과로 64시간 이동(<strong>바른 생활 +16h, 슬기로운 생활 +32h, 즐거운 생활 +16h</strong>).</p>
+      </div>
+      <div class="change-card" data-cat="개편">
+        <div class="change-head"><span class="cat-tag cat-mod">개편</span><h3>⑥ 입학 초기 적응 축소 &amp; 한글 해득 강화</h3></div>
+        <p>입학 초기 적응 교육 68h → <strong>34h</strong>으로 축소하고, 나머지 <strong>34h을 1~2학년 국어 시수로 이동</strong>(448→482h)하여 한글 해득 교육 강화.</p>
+      </div>
+      <div class="change-card" data-cat="확대·강화" style="grid-column: 1 / -1;">
+        <div class="change-head"><span class="cat-tag cat-up">확대·강화</span><h3>⑦ 저학년(1~2학년) 신체 활동 강화 &amp; 창체 3영역 정비</h3></div>
+        <p>1~2학년 학생에게 <strong>실내·외 놀이 및 신체 활동 기회 충분히 제공</strong> 지침 신설(‘즐거운 생활’ 성취기준 강화). 창의적 체험활동 영역을 <strong>‘자율·자치, 동아리, 진로 활동’ 3영역</strong>으로 정비.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 3: Interactive Hours Comparison & 20% Simulator -->
+<section id="hours">
+  <div class="sec-head">
+    <div class="sec-title-wrap">
+      <span class="sec-num">03</span>
+      <h2>학년군별 시간 배당 &amp; 20% 시수 증감 시뮬레이터</h2>
+    </div>
+    <span class="sec-sub">연간 34주, 2년간 기준 수업 시수 (1시간 = 40분 원칙)</span>
+  </div>
+
+  <div class="sim-grid">
+    <!-- Left: Interactive Grade Hours Bars -->
+    <div class="panel">
+      <div class="grade-tabs">
+        <button class="grade-tab active" onclick="selectGrade('g12', this)">1~2학년군 (1,744h)</button>
+        <button class="grade-tab" onclick="selectGrade('g34', this)">3~4학년군 (1,972h)</button>
+        <button class="grade-tab" onclick="selectGrade('g56', this)">5~6학년군 (2,176h)</button>
+      </div>
+      <div id="hoursChartArea"></div>
+    </div>
+
+    <!-- Right: 20% Simulator -->
+    <div class="panel">
+      <h3 style="margin:0 0 6px 0; color:var(--color-navy-primary); font-size:17px;">교과 ↔ 창의적 체험활동 20% 이동 시뮬레이터</h3>
+      <p style="margin:0 0 12px 0; font-size:13px; color:var(--color-text-secondary);">선택한 학년군에서 창의적 체험활동 시수의 최대 ±20%를 교과 영역과 상호 이동해 볼 수 있습니다.</p>
+
+      <div class="slider-box">
+        <div style="display:flex; justify-content:space-between; font-size:13px;">
+          <span>창체 → 교과 (-20%)</span>
+          <strong id="sliderLabel" style="color:var(--color-navy-primary);">0% (기준 시수)</strong>
+          <span>교과 → 창체 (+20%)</span>
+        </div>
+        <input type="range" id="shiftSlider" min="-20" max="20" value="0" step="1" oninput="updateSimulator()">
+      </div>
+
+      <div class="sim-kpi-row">
+        <div class="sim-kpi">
+          <div class="n" id="simSubject">1,506h</div>
+          <div class="l">조정 후 교과(군) 시수</div>
+        </div>
+        <div class="sim-kpi">
+          <div class="n" id="simCre">238h</div>
+          <div class="l">조정 후 창체 시수</div>
+        </div>
+        <div class="sim-kpi">
+          <div class="n" id="simMaxMove">±47h</div>
+          <div class="l">최대 이동 가능 (20%)</div>
+        </div>
+        <div class="sim-kpi">
+          <div class="n" id="simAuto">미적용</div>
+          <div class="l">학교자율시간 (연간 최대)</div>
+        </div>
+      </div>
+
+      <div class="guard-note">
+        <strong>※ 필수 제한 기준:</strong> 교과(군)별·창체 20% 범위 내 증감이 가능하나, <strong>체육·예술(음악/미술) 교과는 기준 수업 시수를 감축할 수 없습니다.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: Classroom Tabs & Persistent Checklist -->
+<div class="section-alt" id="classroom">
+  <div class="inner" style="padding-top:52px; padding-bottom:52px;">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">04</span>
+        <h2>교실 수업 · 평가 · 단위학교 실행 체크리스트</h2>
+      </div>
+      <span class="sec-sub">체크 항목은 브라우저에 자동 저장됩니다</span>
+    </div>
+
+    <div class="sim-grid">
+      <div class="panel">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="openTab('t1', this)">① 교수·학습</button>
+          <button class="tab-btn" onclick="openTab('t2', this)">② 성장 중심 평가</button>
+          <button class="tab-btn" onclick="openTab('t3', this)">③ 교육기회 &amp; 지원</button>
+        </div>
+
+        <div id="t1" class="tab-panel active">
+          <ul style="padding-left:18px; margin:0; font-size:14px; color:var(--color-text-secondary);">
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">깊이 있는 학습:</strong> 단편 암기 지양, 교과별 <strong>핵심 아이디어</strong> 중심 지식·이해, 과정·기능, 가치·태도 유기적 연계</li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">학생 참여형 수업:</strong> 탐구 질문, 토의·토론, 실험·실습·관찰·조사·견학, 소집단 협동 학습 확대</li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">디지털·맞춤형 수업:</strong> 지능정보기술 활용 맞춤형 수업, 모든 교과에서 언어·수리·디지털 기초소양 함양</li>
+            <li><strong style="color:var(--color-text-primary);">학습 결손 예방 및 안전:</strong> 학습 출발점·오개념 파악, 결손 시 보충 학습 제공, 실험·실습 안전 철저</li>
+          </ul>
+        </div>
+
+        <div id="t2" class="tab-panel">
+          <ul style="padding-left:18px; margin:0; font-size:14px; color:var(--color-text-secondary);">
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">일관성 및 환류:</strong> 성취기준 기반 과정 중심 평가 및 추수 지도로 학생 성찰과 수업 질 개선</li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">공정성 원칙:</strong> <strong>학생에게 배울 기회를 주지 않은 내용과 기능은 평가하지 않음</strong></li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">균형·확대:</strong> 인지·정의 균형, 자기평가 기회 제공, <strong>수행평가 내실화 및 서술·논술형 비중 확대</strong></li>
+            <li><strong style="color:var(--color-text-primary);">맞춤형 평가 조정:</strong> 지능정보기술 활용 평가, 발달 수준 및 특수교육 대상 학생 평가 방법 조정 가능</li>
+          </ul>
+        </div>
+
+        <div id="t3" class="tab-panel">
+          <ul style="padding-left:18px; margin:0; font-size:14px; color:var(--color-text-secondary);">
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">기초학습·소외 예방:</strong> 국어·수리 기초 부족 학생 별도 프로그램, 전입생 보충, 복식학급 공통 주제 재구성</li>
+            <li style="margin-bottom:8px;"><strong style="color:var(--color-text-primary);">특수·다문화 지원:</strong> 특수교육 연계·대체 및 보조공학 지원, 다문화 특별학급 <strong>한국어 주당 10시간 내외</strong></li>
+            <li><strong style="color:var(--color-text-primary);">범교과 10개 주제:</strong> 안전·건강, 인성, 진로, 민주시민, 인권, 다문화, 통일, 독도, 경제·금융, 환경·지속가능발전 통합 지도</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Persistent Checklist -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:16.5px; color:var(--color-navy-primary);">단위학교 적용 체크리스트</h3>
+          <span id="checkProgress" style="font-size:13px; color:var(--color-navy-royal); font-weight:700;">0 / 6 완료</span>
+        </div>
+        <div class="bar-track" style="height:10px; margin-bottom:12px;">
+          <div class="bar-fill" id="checkBar" style="width:0%;"></div>
+        </div>
+        <div id="checklistArea"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 5: Embedded 1-Page Summary PDF Viewer -->
+<section id="pdf">
+  <div class="sec-head">
+    <div class="sec-title-wrap">
+      <span class="sec-num">05</span>
+      <h2>1장 핵심 요약 PDF 바로보기</h2>
+    </div>
+    <span class="sec-sub">인쇄하여 교무실·학급에 비치할 수 있는 A4 1장 요약본</span>
+  </div>
+
+  <div class="pdf-card">
+    <div class="pdf-toolbar">
+      <strong>📄 2022_개정_교육과정_총론_초등학교_1장_핵심요약.pdf</strong>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="./assets/2022_개정_교육과정_총론_초등학교_1장_핵심요약.pdf" target="_blank" class="btn btn-soft" style="padding:6px 12px; font-size:12.5px;">새 탭에서 열기</a>
+        <a href="./assets/2022_개정_교육과정_총론_초등학교_1장_핵심요약.pdf" download class="btn btn-soft" style="padding:6px 12px; font-size:12.5px; background:var(--color-blue-light); color:var(--color-navy-deep); border-color:transparent;">PDF 다운로드</a>
+      </div>
+    </div>
+    <iframe class="pdf-frame" src="./assets/2022_개정_교육과정_총론_초등학교_1장_핵심요약.pdf#view=FitH" title="2022 개정 교육과정 총론 초등학교 1장 핵심 요약 PDF"></iframe>
+  </div>
+</section>
+
+<footer>
+  2022 개정 교육과정 총론 — 초등학교 교사용 인터랙티브 핵심 가이드 · DESIGN.md 기반 · 로컬 폰트(부산단디고딕B) 적용
+</footer>
+
+<script>
+  // 1. Video Chapter Sync & Controls
+  const video = document.getElementById('mainVideo');
+  const nowPlaying = document.getElementById('nowPlaying');
+  const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn'));
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function jumpVideo(timeSec) {
+    video.currentTime = timeSec;
+    video.play().catch(() => {});
+  }
+
+  function setSpeed(rate, btn) {
+    video.playbackRate = rate;
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  video.addEventListener('timeupdate', () => {
+    const t = video.currentTime;
+    const d = isNaN(video.duration) ? 38.5 : video.duration;
+    nowPlaying.textContent = `재생 중 (${formatTime(t)} / ${formatTime(d)})`;
+    chapterBtns.forEach(btn => {
+      const s = parseFloat(btn.dataset.start);
+      const e = parseFloat(btn.dataset.end);
+      btn.classList.toggle('active', t >= s && t < e);
+    });
+  });
+
+  // 2. 7 Major Changes Filter
+  function filterChanges(cat, btn) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.change-card').forEach(card => {
+      const match = cat === 'all' || card.dataset.cat === cat;
+      card.classList.toggle('hidden', !match);
+    });
+  }
+
+  // 3. Grade Hours Data & 20% Simulator
+  const GRADE_DATA = {
+    g12: {
+      subjectTotal: 1506, creTotal: 238, autoMax: '미적용 (3~6학년)',
+      bars: [
+        { name: '국어 (한글 해득)', val: 482, max: 520, diff: '+34h' },
+        { name: '수학', val: 256, max: 520, diff: '유지' },
+        { name: '바른 생활 (안전 연계)', val: 144, max: 520, diff: '+16h' },
+        { name: '슬기로운 생활 (안전 연계)', val: 224, max: 520, diff: '+32h' },
+        { name: '즐거운 생활 (안전·신체)', val: 400, max: 520, diff: '+16h' },
+        { name: '창의적 체험활동', val: 238, max: 520, diff: '-98h', neg: true },
+      ]
+    },
+    g34: {
+      subjectTotal: 1768, creTotal: 204, autoMax: '최대 연 58h',
+      bars: [
+        { name: '국어', val: 408, max: 450, diff: '유지' },
+        { name: '사회/도덕 · 수학 · 예술 (각)', val: 272, max: 450, diff: '유지' },
+        { name: '과학 · 체육 (각)', val: 204, max: 450, diff: '유지 (체육 감축 불가)' },
+        { name: '영어', val: 136, max: 450, diff: '유지' },
+        { name: '창의적 체험활동', val: 204, max: 450, diff: '유지' },
+      ]
+    },
+    g56: {
+      subjectTotal: 1972, creTotal: 204, autoMax: '최대 연 64h',
+      bars: [
+        { name: '국어', val: 408, max: 450, diff: '유지' },
+        { name: '과학/실과 (정보 17h 포함)', val: 340, max: 450, diff: '정보 34h+ 연계' },
+        { name: '사회/도덕 · 수학 · 예술 (각)', val: 272, max: 450, diff: '유지' },
+        { name: '체육 · 영어 (각)', val: 204, max: 450, diff: '유지 (체육 감축 불가)' },
+        { name: '창의적 체험활동', val: 204, max: 450, diff: '유지' },
+      ]
+    }
+  };
+  let currentGrade = 'g12';
+
+  function selectGrade(gKey, btn) {
+    currentGrade = gKey;
+    document.querySelectorAll('.grade-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderHoursBars();
+    updateSimulator();
+  }
+
+  function renderHoursBars() {
+    const area = document.getElementById('hoursChartArea');
+    const data = GRADE_DATA[currentGrade];
+    area.innerHTML = data.bars.map(b => {
+      const pct = Math.min(100, Math.round((b.val / b.max) * 100));
+      const fillCls = b.neg ? 'red' : (b.diff.startsWith('+') ? '' : 'light');
+      const diffCls = b.neg ? 'neg' : '';
+      return `
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>${b.name}</span>
+            <span><strong>${b.val}시간</strong> <span class="diff-badge ${diffCls}">(${b.diff})</span></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill ${fillCls}" style="width:${pct}%;"></div></div>
+        </div>`;
+    }).join('');
+  }
+
+  function updateSimulator() {
+    const pct = parseInt(document.getElementById('shiftSlider').value, 10);
+    const d = GRADE_DATA[currentGrade];
+    const maxMove = Math.round(d.creTotal * 0.2);
+    const delta = Math.round(d.creTotal * (pct / 100));
+    const newCre = d.creTotal + delta;
+    const newSub = d.subjectTotal - delta;
+
+    document.getElementById('sliderLabel').textContent =
+      pct === 0 ? '0% (기준 시수)' : (pct > 0 ? `+${pct}% (교과→창체 +${delta}h)` : `${pct}% (창체→교과 ${delta}h)`);
+    document.getElementById('simSubject').textContent = `${newSub.toLocaleString()}h`;
+    document.getElementById('simCre').textContent = `${newCre.toLocaleString()}h`;
+    document.getElementById('simMaxMove').textContent = `±${maxMove}h`;
+    document.getElementById('simAuto').textContent = d.autoMax;
+  }
+
+  // 4. Classroom Tabs
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  // 5. Persistent Checklist
+  const CHECK_ITEMS = [
+    '학교 교육과정 위원회 구성 완료 (통합교육 학교 특수교사 참여 권장)',
+    '3~6학년 학교자율시간 편성·운영 계획 수립 (학기별 1주 확보)',
+    '1~2학년 국어(+34h)·통합교과(+64h) 및 실내·외 신체활동 계획 반영',
+    '실과(17h)+학교자율시간 등 정보교육 34시간 이상 편성 확인',
+    '1학년 입학 적응·고학년 중학교 연계 진로연계교육 프로그램 설계',
+    '국어·수리 기초학습 지원, 특수·다문화 맞춤 지원 및 범교과 10개 주제 연계'
+  ];
+  const STORAGE_KEY = 'elem_2022_checklist_v1';
+  let checkState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (checkState.length !== CHECK_ITEMS.length) checkState = CHECK_ITEMS.map(() => false);
+
+  function renderChecklist() {
+    const area = document.getElementById('checklistArea');
+    area.innerHTML = CHECK_ITEMS.map((txt, i) => `
+      <label class="check-item ${checkState[i] ? 'done' : ''}">
+        <input type="checkbox" ${checkState[i] ? 'checked' : ''} onchange="toggleCheck(${i})">
+        <span>${txt}</span>
+      </label>
+    `).join('');
+    const doneCnt = checkState.filter(Boolean).length;
+    document.getElementById('checkProgress').textContent = `${doneCnt} / ${CHECK_ITEMS.length} 완료`;
+    document.getElementById('checkBar').style.width = `${Math.round((doneCnt / CHECK_ITEMS.length) * 100)}%`;
+  }
+
+  function toggleCheck(i) {
+    checkState[i] = !checkState[i];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checkState));
+    renderChecklist();
+  }
+
+  renderHoursBars();
+  updateSimulator();
+  renderChecklist();
+</script>
+</body>
+</html>
